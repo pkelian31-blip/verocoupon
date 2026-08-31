@@ -17,7 +17,8 @@ async function querySupabase(table, method, body, params) {
     const text = await res.text();
     return text ? JSON.parse(text) : [];
   }
-  return [];
+  const text = await res.text();
+  return text ? JSON.parse(text) : [];
 }
 
 function hashString(str) {
