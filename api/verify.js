@@ -79,24 +79,21 @@ module.exports = async (req, res) => {
   let checkCount = 0;
   let previousChecks = [];
 
+  let securityWarning = null;
   try {
     const existing = await querySupabase('code_checks', 'GET', null,
-      '?code_hash=eq.' + codeHash + '&order=checked_at.desc&limit=10');
+      '?code_hash=eq.' + encodeURIComponent(codeHash) + '&order=checked_at.desc&limit=10');
     checkCount = existing.length;
-
-    if (checkCount > 0) {
+    await querySupabase('code_checks', 'POST', {
+      code_hash: codeHash,
+      provider: type,
+      user_email: email || null,
+      result: isFormatValid ? 'format_valid' : 'format_invalid',
+      check_count: existing.length + 1
+    });
+    checkCount = existing.length + 1;
+    if (existing.length > 0) {
       previousChecks = existing;
-      await querySupabase('code_checks', 'PATCH', {
-        check_count: checkCount + 1
-      }, '?code_hash=eq.' + codeHash);
-    } else {
-      await querySupabase('code_checks', 'POST', {
-        code_hash: codeHash,
-        provider: type,
-        user_email: email || null,
-        result: isFormatValid ? 'format_valid' : 'format_invalid',
-        check_count: 1
-      });
     }
   } catch(e) {}
 
@@ -137,7 +134,6 @@ module.exports = async (req, res) => {
     result = { valid: false, message: messages[type] || 'Type non supporté', online: false };
   }
 
-  let securityWarning = null;
   if (checkCount >= 3) {
     const uniqueEmails = [...new Set(previousChecks.filter(function(c){return c.user_email}).map(function(c){return c.user_email}))];
     const uniqueCount = uniqueEmails.length;
