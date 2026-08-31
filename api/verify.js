@@ -158,7 +158,7 @@ module.exports = async (req, res) => {
     email: email,
     formatValid: isFormatValid,
     security: securityWarning,
-    checkCount: checkCount + 1,
+    checkCount: checkCount,
     timestamp: new Date().toISOString()
   });
 };
