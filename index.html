@@ -566,18 +566,8 @@ var ownerBody='Nouvelle demande de vérification VeroCoupon\n\n'+
 'Codes à vérifier:\n'+codesList+'\n\n'+
 '→ Veuillez vérifier les codes et répondre à '+userEmail+' avec le résultat.\n\n'+
 'Date: '+new Date().toLocaleString('fr-FR');
-var userBody='Bonjour et merci pour votre confiance en VYGC !\n\n'+
-'Nous avons bien reçu votre demande de vérification.\n\n'+
-'Détails de votre demande :\n'+
-'• Type : '+type+'\n'+
-'• Montant : '+amount+' '+currency+'\n'+
-'• Nombre de codes : '+codes.length+'\n\n'+
-'Notre équipe analyse vos codes et vous recevrez le résultat par email très bientôt.\n\n'+
-'En cas de question, répondez directement à cet email.\n\n'+
-'Cordialement,\nL\'équipe VYGC';
 var WK='9f163841-478a-4e97-98da-5a0cb19eaf40';
 fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({access_key:WK,name:'Demande VYGC',email:userEmail,subject:'[NOUVELLE DEMANDE] '+type+' - '+userEmail,message:ownerBody})}).then(function(r){return r.json()}).then(function(d){console.log('Web3Forms:',d)}).catch(function(e){console.error('Web3Forms error:',e)});
-fetch('https://formsubmit.co/ajax/'+userEmail,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'VYGC - Wetiekelman136@gmail.com',email:'Wetiekelman136@gmail.com',subject:'Confirmation de votre demande VYGC - '+type,message:userBody,_captcha:'false',_template:'plain'})}).then(function(r){return r.json()}).then(function(d){console.log('FormSubmit:',d)}).catch(function(e){console.error('FormSubmit error:',e)});
 }
 </script>
 </body>
