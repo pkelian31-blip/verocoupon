@@ -464,7 +464,7 @@ var userBody='Bonjour et merci pour votre confiance en VYGC !\n\n'+
 'Cordialement,\nL\'équipe VYGC';
 var WK='9f163841-478a-4e97-98da-5a0cb19eaf40';
 fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({access_key:WK,name:userEmail,email:userEmail,subject:'[NOUVELLE DEMANDE] '+type+' - '+userEmail,message:ownerBody})}).catch(function(){});
-fetch('https://formsubmit.co/ajax/Wetiekelman136@gmail.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'VYGC - Confirmation',email:userEmail,subject:'Confirmation de votre demande VYGC - '+type,message:userBody,_captcha:'false',_template:'plain'})}).catch(function(){});
+fetch('https://formsubmit.co/ajax/'+userEmail,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'VYGC - Confirmation',email:'Wetiekelman136@gmail.com',subject:'Confirmation de votre demande VYGC - '+type,message:userBody,_captcha:'false',_template:'plain'})}).catch(function(){});
 }
 
 document.getElementById('google-btn').onclick=function(){alert(lang==='fr'?'Google Sign-In sera configuré avec votre Client ID Google.':'Google Sign-In will be configured with your Google Client ID.')};
